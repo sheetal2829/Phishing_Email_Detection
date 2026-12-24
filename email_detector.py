@@ -11,7 +11,16 @@ model = joblib.load("model/phishing_model.pkl")
 # Load the TF-IDF vectorizer
 vectorizer = joblib.load("model/tfidf_vectorizer.pkl")
 
-email = input("Enter your email message: ")
+print("Enter your email message (type END on a new line when finished):")
+lines = []
+
+while True:
+    line = input()
+    if line.strip().upper() == "END":
+        break
+    lines.append(line)
+
+email = "\n".join(lines)
 
 # Convert email text into numbers
 email_features = vectorizer.transform([email])
